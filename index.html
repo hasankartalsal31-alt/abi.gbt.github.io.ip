@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yapay Zeka Projem | Gemini Style</title>
+    <style>
+        /* Temel CSS Sıfırlama */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            background-color: #1e1e1e; /* Gemini Koyu Tema */
+            color: #e3e3e3;
+        }
+
+        /* Sol Kenar Çubuğu */
+        #sidebar {
+            width: 260px;
+            background-color: #131314;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #333;
+        }
+
+        #logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #8ab4f8; /* Mavi ton */
+            margin-bottom: 40px;
+        }
+
+        .menu-item {
+            padding: 12px 15px;
+            color: #c4c7c5;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .menu-item:hover {
+            background-color: #2d2f31;
+        }
+
+        .menu-item.active {
+            background-color: #3e4246;
+            color: white;
+        }
+
+        /* Ana İçerik Alanı */
+        #main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 40px;
+        }
+
+        /* Başlık Alanı */
+        #header {
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 30px;
+        }
+
+        #header h1 {
+            font-size: 2.2rem;
+            color: #e3e3e3;
+        }
+
+        /* Sohbet/İçerik Görüntüleme Alanı */
+        #content-display {
+            flex: 1;
+            overflow-y: auto; /* İçerik taşarsa kaydır */
+            padding-bottom: 100px; /* Giriş kutusu için boşluk */
+        }
+
+        .user-message, .ai-response {
+            max-width: 80%;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-message {
+            background-color: #3e4246;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .ai-response {
+            background-color: transparent;
+            color: #c4c7c5;
+        }
+
+        /* Sabit Alt Giriş Kutusu */
+        #input-area {
+            position: fixed;
+            bottom: 30px;
+            left: 280px; /* Sol menü genişliği + boşluk */
+            right: 40px;
+            background-color: #1e1e1e;
+            padding: 10px;
+            border-radius: 30px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+        }
+
+        #user-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #e3e3e3;
+            font-size: 1rem;
+            padding: 10px 20px;
+            outline: none;
+        }
+
+        #submit-btn {
+            background: transparent;
+            border: none;
+            color: #8ab4f8;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <div id="logo">Gemini Projem</div>
+        <div class="menu-item active">Sohbet 1</div>
+        <div class="menu-item">Sohbet 2</div>
+        <div class="menu-item">Geçmiş</div>
+        <div class="menu-item">Ayarlar</div>
+    </div>
+
+    <div id="main-content">
+        
+        <div id="header">
+            <h1>Yapay Zeka Asistanı</h1>
+        </div>
+
+        <div id="content-display">
+            <div class="ai-response">Merhaba! Ben Gemini modeline benzeyen asistanın. Nasıl yardımcı olabilirim?</div>
+            </div>
+
+        <div id="input-area">
+            <input type="text" id="user-input" placeholder="Yapay zekaya bir şey sor...">
+            <button id="submit-btn">&#10148;</button> </div>
+
+    </div>
+
+    <script src="ai.js"></script>
+</body>
+</html>
